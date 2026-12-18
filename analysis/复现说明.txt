@@ -1,0 +1,53 @@
+《三种南极企鹅同巢雌雄的碳氮同位素相似性》
+数据、计算与图表复现说明
+
+一、直接查看
+
+无需编程即可用表格软件查看 results 目录中的 CSV 文件。建议按 UTF-8 打开，并将日期按文本导入。
+表1对应 flow.csv，逐巢纳入记录见 nest_audit.csv。图1使用 estimates.csv 中 main、Adelie、Chinstrap 和 Gentoo 行。
+表2依次对应 species_same_nests、season_same_nests、main、season_full、all_clutches、at_least_three。
+图2使用 gentoo_days.csv 和 gentoo_seasons.csv。原图 fig1.png、fig2.png 可供独立使用。
+表中数据保留较多小数位便于核算，不代表仪器具有同等精度。
+
+二、输入及来源
+
+penguins_raw.csv 为原样保存的公开数据，共344行观测、17列。数据来自 Palmer Station Antarctica LTER 和 Kristen B. Gorman，由 Horst 等人整理至 palmerpenguins，按 CC0 发布。
+原始观测研究 https://doi.org/10.1371/journal.pone.0090081
+数据包与许可 https://cran.r-project.org/package=palmerpenguins
+下载文件 https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv
+数据字典 https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html
+阿德利企鹅 https://doi.org/10.6073/pasta/98b16d7d563f265cb52372c8ca99e60f
+帽带企鹅 https://doi.org/10.6073/pasta/c14dfcfada8ea13a17536e73eb6fbe9e
+巴布亚企鹅 https://doi.org/10.6073/pasta/7fca67fb28d56ee2ffa3d9370ebda689
+下载日期为2026年12月18日。主分支数据可能更新，本包以随附文件为准。
+SHA-256  144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd
+
+三、重新运行
+
+建议先解压到单独的可写文件夹，再在该文件夹打开终端。脚本会覆盖同名的派生结果，不会改动输入文件。请不要用表格软件另存输入文件，否则校验值将改变。
+使用的环境为 Windows、Python 3.12.16、NumPy 2.3.5、pandas 3.0.1、Pillow 13.0.0。已装依赖时分析无需网络。可选用独立 Python 环境，并按以下次序执行。
+
+python -m pip install -r requirements.txt
+python analysis.py
+python verify.py
+python figures.py
+
+analysis.py 核对文件校验值、分组一致性及筛选步骤，然后运行置换检验和整组重抽样，输出 CSV 以及两组模拟分布（.npy）。后两项可重新生成，压缩包中省略。
+verify.py 只使用标准库核算。它直接读取原表，与 estimates.csv 的八组均值及差值逐一比对，再用另一随机数生成器做9 999次置换，检查合并样本及巴布亚企鹅的两项P值是否落在合理的模拟误差范围。
+figures.py 需要 Pillow 和本地中文字体。默认查找微软雅黑、苹方或 Noto Sans CJK，若无法识别，可将环境变量 PENGUIN_FONT 指向本机可用的中文字体文件。换用字体可能轻微改变图中文字位置。
+
+四、输出字段
+
+nest_audit.csv 中，species、island、season、nest 是巢键。day 是该季观察到一枚卵的日期。clutch 为后续是否观察到两枚卵。idM、idF 分别是雄、雌成鸟编号，NM、NF 为氮同位素读数，CM、CF 为碳同位素读数。
+sex_ok 表示一雌一雄且性别完整，N_ok、C_ok 表示该指标两鸟测量齐全。valid 同时满足三项。complete 另要求 clutch 为 Yes。n_day 为同种同岛同季同日满足 complete 的巢数。main 表示 complete 且 n_day 不小于2。记录不完整的巢请回查原表，分析不补齐性别。
+estimates.csv 中 iso 为 N 或 C，n 为巢数，blocks 为组数，alternatives 为组内异巢雌雄组合总数。same 和 other 分别是同巢及异巢平均绝对差，delta 等于 other 减 same，单位为‰。reduction 等于 100 乘 delta 再除以 other。low 和 high 是按组重抽样的区间端点。null_low 和 null_high 是置换零分布的分位点，两类区间含义不同。
+extreme 是绝对统计量不低于观测值的模拟次数。p 是双侧置换概率，holm_main 是两项主检验的校正值，holm_species 是六项分物种检验的校正值。敏感性分析没有填写校正列。seed 是各检验的随机种子，重抽样另加1 000。
+date_blocks.csv 中带有 _omit 的列给出剔除该组后的三种合并估计。gentoo_days.csv 中 _without_day 表示仅在巴布亚企鹅中剔除该日后的估计。_weighted 为每组巢数乘该组差值，合计后除以总巢数得到加权均值。
+omit_ 开头的分析逐一剔除物种或繁殖季，gentoo_omit_ 仅针对巴布亚企鹅。额外输出的事后诊断仅供探索，未作为新假设检验。
+
+五、核对基准
+
+172巢中有163巢雌雄均明确，156巢同时具有两项同位素记录，140巢后续观察到两枚卵。主分析使用37组106巢，两个指标使用同一批巢。
+合并样本氮同位素 Δ 为0.032984‰，校正后P为0.18860。碳同位素 Δ 为0.002549‰，校正后P为0.84426。
+巴布亚企鹅48巢氮同位素 Δ 为0.065346‰，六项校正后P为0.03456。该结果属于分物种探索分析。样本为观察性数据，不能据此确认共同觅食或择偶机制。
+独立代码核算用于检查计算，不能替代独立采样、人工学术复核或同行评议。

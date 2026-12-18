@@ -1,0 +1,3 @@
+analysis/results/*.npy
+__pycache__/
+.venv/
