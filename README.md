@@ -1,10 +1,15 @@
-# 三种南极企鹅同巢雌雄的碳氮同位素相似性
+# 【测试论文】三种南极企鹅同巢雌雄的碳氮同位素相似性
+
+> [!WARNING]
+> **本文仅用于测试，不包含任何价值。请勿引用或用作学术依据。**
+>
+> For testing only. This paper has no value and should not be cited.
 
 **CHI XINZHE、ChatGPT（生成式人工智能）**
 
 [在线阅读 PDF](paper/manuscript.pdf) · [下载 Word 稿](paper/manuscript.docx) · [复现说明](analysis/复现说明.txt) · [统计结果](analysis/results/estimates.csv)
 
-本仓库公开研究稿和计算材料。稿件尚未经过同行评议。ChatGPT 参与选题、分析设计、计算、图表制作和写作，使用情况见论文末页。
+本仓库展示测试稿和配套计算材料。ChatGPT 参与选题、分析设计、计算、图表制作和写作，使用情况见论文末页。
 
 ## 同巢的企鹅是否更相似？
 
@@ -34,4 +39,4 @@ python figures.py
 
 ## English summary
 
-This repository contains a manuscript in Chinese with an English abstract, the Palmer penguin observations, and Python scripts for stratified permutation tests and bootstrap intervals. The pooled analysis found limited evidence of within-pair isotope similarity after matching by species, island, breeding season and date. The manuscript has not been peer-reviewed.
+This repository contains a test manuscript in Chinese with an English abstract, the Palmer penguin observations, and Python scripts for stratified permutation tests and bootstrap intervals. The pooled analysis found limited evidence of within-pair isotope similarity after matching by species, island, breeding season and date. The manuscript has not been peer-reviewed.
