@@ -5,7 +5,7 @@
 >
 > For testing only. This paper has no value and should not be cited.
 
-**CHI XINZHE、ChatGPT（生成式人工智能）**
+**Astores、ChatGPT（生成式人工智能）**
 
 [在线阅读 PDF](paper/manuscript.pdf) · [下载 Word 稿](paper/manuscript.docx) · [复现说明](analysis/复现说明.txt) · [统计结果](analysis/results/estimates.csv)
 
